@@ -1,0 +1,31 @@
+{
+  "id": "tmdb",
+  "version": "1.0.0",
+  "format": 1,
+  "name": "TMDB",
+  "summary": {
+    "tr": "Film ve dizilerin afişleri, özetleri, puanları ve bölüm adları.",
+    "en": "Posters, summaries, ratings and episode names of films and series.",
+    "de": "Plakate, Beschreibungen, Bewertungen und Folgennamen für Filme und Serien.",
+    "zh": "电影和剧集的海报、简介、评分和分集名称。"
+  },
+  "notice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  "icon": "film",
+  "colors": ["#0d5a78", "#06283c"],
+  "abilities": ["films", "check"],
+  "settings": [
+    {
+      "id": "key",
+      "secret": true,
+      "required": true,
+      "limit": 399,
+      "name": {"tr": "API Anahtarı", "en": "API Key", "de": "API-Schlüssel", "zh": "API 密钥"},
+      "hint": {
+        "tr": "themoviedb.org hesabı, Ayarlar, API bölümündeki ücretsiz anahtar",
+        "en": "The free key of your themoviedb.org account, under Settings, API",
+        "de": "Der kostenlose Schlüssel deines Kontos bei themoviedb.org, unter Einstellungen, API",
+        "zh": "themoviedb.org 账户的“设置 – API”中的免费密钥"
+      }
+    }
+  ]
+}
