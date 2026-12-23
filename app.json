@@ -11,7 +11,7 @@
   },
   "notice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "icon": "film",
-  "colors": ["#0d5a78", "#06283c"],
+  "colors": ["#0d253f", "#081a2e"],
   "abilities": ["films", "check"],
   "settings": [
     {

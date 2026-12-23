@@ -16,3 +16,5 @@ It needs GLib/GIO and the `sdk` folder of FOS TV, by default in `../fos-tv/sdk`.
 make app
 make test
 ```
+
+The logo belongs to TMDB, from [its logo page](https://www.themoviedb.org/about/logos-attribution), and is only used to name the service.
