@@ -1,6 +1,6 @@
 # TMDB for FOS TV
 
-Posters, wide pictures, summaries, ratings, casts and episode names for the film library of FOS TV.
+Posters, wide pictures, summaries, ratings, casts, episode names and film series for the film library of FOS TV. Film series need FOS TV 0.9.18.
 
 Each viewer enters a free API key of their own from themoviedb.org (*Settings > API*). It stays on the device. The titles found in file names are sent to TMDB.
 

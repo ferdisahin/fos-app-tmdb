@@ -94,6 +94,35 @@ static void tmdb_people(const char *page, bool series) {
     if (count) app_print("]");
 }
 
+/* "Alien Collection" is a name for a list. On a screen "Alien" is enough. */
+static void tmdb_set_name(char *name) {
+    static const char *const endings[] = {" Collection", " Koleksiyonu", " Koleksiyon", " [Seri]", " (Seri)", " Serisi", " Filmreihe", " (Filmreihe)", " (Reihe)", " Reihe", "（系列）", "系列", "合集", "（合集）"};
+    size_t length = strlen(name);
+    for (size_t i = 0; i < sizeof(endings) / sizeof(endings[0]); ++i) {
+        size_t size = strlen(endings[i]);
+        if (length <= size || strcmp(name + length - size, endings[i]) != 0) continue;
+        length -= size;
+        while (length > 1 && strchr(" -:", name[length - 1])) --length;
+        name[length] = '\0';
+        return;
+    }
+}
+
+/* The films that belong together. The number is 0 for a film that stands alone. */
+static void tmdb_set(const char *page) {
+    const char *set = json_member(page, "belongs_to_collection");
+    char name[160] = "";
+    int id = json_number(json_member(set, "id"));
+    if (id <= 0 || !json_text(json_member(set, "name"), name, sizeof(name))) id = 0;
+    app_print(",\"set\":{\"id\":%d", id);
+    if (id) {
+        tmdb_set_name(name);
+        app_member("name", name);
+        tmdb_picture("poster", "w780", json_member(set, "poster_path"));
+    }
+    app_print("}");
+}
+
 static void tmdb_work(const char *page, int id, bool series) {
     char value[1600], genres[96] = "";
     app_print("{\"id\":%d,\"source\":\"TMDB\"", id);
@@ -112,6 +141,7 @@ static void tmdb_work(const char *page, int id, bool series) {
     tmdb_picture("poster", "w780", json_member(page, "poster_path"));
     tmdb_picture("backdrop", "w1280", json_member(page, "backdrop_path"));
     tmdb_people(page, series);
+    if (!series) tmdb_set(page);
 }
 
 static void tmdb_film(const char *input) {

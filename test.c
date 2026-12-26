@@ -18,6 +18,23 @@ int main(void) {
     const char *person = json_first(json_member(app_output, "cast"));
     CHECK(json_text(json_member(person, "picture"), value, sizeof(value)) && strcmp(value, "https://image.tmdb.org/t/p/h632/f.jpg") == 0);
     CHECK((person = json_next(person)) && json_text(json_member(person, "name"), value, sizeof(value)) && strcmp(value, "Q") == 0 && !json_member(person, "picture"));
+    CHECK(json_member(json_member(app_output, "set"), "id") && json_number(json_member(json_member(app_output, "set"), "id")) == 0);
+    app_length = 0;
+    tmdb_work("{\"title\":\"A 2\",\"belongs_to_collection\":{\"id\":87,\"name\":\"A: B Collection\",\"poster_path\":\"/s.jpg\"}}", 6, false);
+    app_print("}");
+    const char *set = json_member(app_output, "set");
+    CHECK(json_skip(app_output) && json_number(json_member(set, "id")) == 87 && json_text(json_member(set, "name"), value, sizeof(value)) && strcmp(value, "A: B") == 0);
+    CHECK(json_text(json_member(set, "poster"), value, sizeof(value)) && strcmp(value, "https://image.tmdb.org/t/p/w780/s.jpg") == 0);
+    app_length = 0;
+    tmdb_work("{\"name\":\"S\",\"belongs_to_collection\":null}", 7, true);
+    app_print("}");
+    CHECK(json_skip(app_output) && !json_member(app_output, "set"));
+    static const char *const names[][2] = {{"Görevimiz Tehlike [Seri]", "Görevimiz Tehlike"}, {"A - Filmreihe", "A"}, {"碟中谍（系列）", "碟中谍"}, {"Collection", "Collection"}, {"Üç Renk", "Üç Renk"}};
+    for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); ++i) {
+        strcpy(value, names[i][0]);
+        tmdb_set_name(value);
+        CHECK(strcmp(value, names[i][1]) == 0);
+    }
     app_length = 0;
     app_answer("check", "{\"settings\":{\"key\":\"short\"}}");
     CHECK(strcmp(app_output, "{\"error\":\"refused\"}") == 0);

@@ -1,6 +1,6 @@
 {
   "id": "tmdb",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": 1,
   "name": "TMDB",
   "summary": {
@@ -12,7 +12,7 @@
   "notice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
   "icon": "film",
   "colors": ["#0d253f", "#081a2e"],
-  "abilities": ["films", "check"],
+  "abilities": ["films", "sets", "check"],
   "settings": [
     {
       "id": "key",
